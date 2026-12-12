@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager · Support</title>
+<style>
+  :root {
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 44px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .logo {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo svg { width: 22px; height: 22px; }
+  .app-name { font-size: 20px; font-weight: 600; letter-spacing: .2px; }
+  h1 { font-size: 28px; margin: 18px 0 6px; font-weight: 600; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .lang-switch { display: flex; gap: 8px; margin-bottom: 32px; }
+  .lang-switch button {
+    font: inherit; font-size: 14px;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-switch button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  h2 {
+    font-size: 17px;
+    margin: 30px 0 10px;
+    font-weight: 600;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  p { margin: 10px 0; }
+  ul { margin: 10px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .callout {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .callout strong { color: var(--accent); }
+  .footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .wrap { padding: 20px 12px 40px; }
+    .card { padding: 26px 20px; border-radius: 12px; }
+    h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <span class="app-name" data-i18n="appName">Task Manager</span>
+    </div>
+
+    <h1 data-i18n="title">Support</h1>
+    <div class="meta" data-i18n="updated">Last updated: December 11, 2026</div>
+
+    <div class="lang-switch">
+      <button type="button" data-lang="zh">简体中文</button>
+      <button type="button" class="active" data-lang="en">English</button>
+    </div>
+
+    <!-- 简体中文 -->
+    <div lang="zh-CN" hidden>
+      <div class="callout">
+        <strong>需要帮助？</strong> 如遇问题、有功能建议或需要反馈，请通过邮件联系：<a href="mailto:itime@live.cn">itime@live.cn</a>。我们通常会在几个工作日内回复。
+      </div>
+
+      <h2>1. 联系我们</h2>
+      <p>技术支持与反馈邮箱：<a href="mailto:itime@live.cn">itime@live.cn</a>。请在邮件中说明你的设备型号、系统版本以及遇到的问题，便于我们定位。</p>
+
+      <h2>2. 数据存在哪里？</h2>
+      <p>所有任务、分类、项目和记事本内容都只保存在你的设备本地，不会上传或同步到云端。App 不含账号系统，无需登录即可使用。</p>
+
+      <h2>3. 如何备份我的数据？</h2>
+      <p>打开「操作」页面，选择「导出备份」可生成 JSON 文件，或选择「导出 CSV」导出任务表格。导出的文件可通过系统分享面板保存到「文件」App 或其他位置。</p>
+
+      <h2>4. 如何恢复数据？</h2>
+      <p>在「操作」页面选择「导入备份」，从系统文件面板中选取此前导出的 JSON 文件即可恢复。导入会替换当前数据，操作前建议先导出一份现有备份。</p>
+
+      <h2>5. App 需要联网吗？</h2>
+      <p>不需要。App 的核心功能完全离线可用，不会请求网络权限，也不会在后台收集或发送任何数据。</p>
+
+      <h2>6. 支持哪些设备？</h2>
+      <p>适用于 iPhone 与 iPad，运行 iOS / iPadOS 17 或更高版本。在 iPad 上会使用双栏布局，便于浏览与编辑。</p>
+
+      <div class="footer">工作任务 · 技术支持 · 更新于 2026-12-11</div>
+    </div>
+
+    <!-- English -->
+    <div lang="en">
+      <div class="callout">
+        <strong>Need help?</strong> For questions, feedback, or feature requests, email us at <a href="mailto:itime@live.cn">itime@live.cn</a>. We usually reply within a few business days.
+      </div>
+
+      <h2>1. Contact us</h2>
+      <p>Support and feedback: <a href="mailto:itime@live.cn">itime@live.cn</a>. Please include your device model, OS version, and a description of the issue so we can help faster.</p>
+
+      <h2>2. Where is my data stored?</h2>
+      <p>All tasks, categories, projects, and notes are stored locally on your device only. Nothing is uploaded or synced to the cloud. There is no account system — no sign-in is required.</p>
+
+      <h2>3. How do I back up my data?</h2>
+      <p>Open the Operations screen and choose Export Backup to create a JSON file, or Export CSV for a spreadsheet of your tasks. The exported file can be saved to the Files app or another location through the system share sheet.</p>
+
+      <h2>4. How do I restore my data?</h2>
+      <p>On the Operations screen, choose Import Backup and select a previously exported JSON file from the file picker. Importing replaces your current data, so we recommend exporting a backup first.</p>
+
+      <h2>5. Does the app need internet?</h2>
+      <p>No. All core features work fully offline. The app requests no network permission and never collects or sends data in the background.</p>
+
+      <h2>6. Which devices are supported?</h2>
+      <p>iPhone and iPad running iOS / iPadOS 17 or later. On iPad, a two-column layout makes browsing and editing easier.</p>
+
+      <div class="footer">Task Manager · Support · Updated 2026-12-11</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.lang-switch button');
+  var blocks = document.querySelectorAll('.card > div[lang]');
+  var texts = {
+    zh: { appName: '工作任务', title: '技术支持', updated: '最后更新：2026 年 12 月 11 日' },
+    en: { appName: 'Task Manager', title: 'Support', updated: 'Last updated: December 11, 2026' }
+  };
+  function setLang(lang) {
+    buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    blocks.forEach(function (b) { b.hidden = b.getAttribute('lang') !== (lang === 'zh' ? 'zh-CN' : 'en'); });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = texts[lang].appName + ' · ' + texts[lang].title;
+    Object.keys(texts[lang]).forEach(function (key) {
+      var el = document.querySelector('[data-i18n="' + key + '"]');
+      if (el) el.textContent = texts[lang][key];
+    });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  setLang('en');
+})();
+</script>
+</body>
+</html>
