@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Support · Water Ring</title>
+<style>
+  :root{
+    --card:#ffffff; --ink:#2b3f52; --muted:#63798c;
+    --accent:#2f8fd2; --accent-soft:#e3f2fd; --line:#dceaf4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 16px 48px;background:linear-gradient(180deg,#dff0fb 0%,#eef7fd 40%,#e9f4fb 100%);
+       color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .card{max-width:720px;margin:0 auto;background:var(--card);border-radius:20px;
+        box-shadow:0 12px 36px rgba(47,143,210,.14);overflow:hidden}
+  .head{padding:24px 28px 18px;background:linear-gradient(135deg,#2f8fd2 0%,#57b3e6 100%);color:#fff}
+  .head h1{margin:0;font-size:24px;letter-spacing:.3px}
+  .head p{margin:6px 0 0;opacity:.92;font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 28px;background:#f6fbff;border-bottom:1px solid var(--line)}
+  .bar button{border:1px solid var(--line);background:#fff;color:var(--muted);font:600 13px/1 inherit;
+              padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .bar button:hover{border-color:var(--accent);color:var(--accent)}
+  .bar button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .body{padding:26px 28px 30px}
+  .lang{display:none}
+  .lang.active{display:block}
+  h2{margin:26px 0 8px;font-size:18px;padding-left:12px;border-left:4px solid var(--accent)}
+  h2:first-child{margin-top:0}
+  p{margin:8px 0}
+  .contact{background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:#25527a}
+  .contact a{color:#1b6ea8;font-weight:600;text-decoration:none}
+  .qa{margin:14px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .qa:last-child{border-bottom:0;padding-bottom:0}
+  .q{font-weight:650;color:#225b86}
+  .a{margin-top:4px}
+  .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  code{background:#f2f7fb;padding:1px 5px;border-radius:5px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <h1>Water Ring</h1>
+    <p>Classic water-ring arcade game</p>
+  </div>
+  <div class="bar" role="tablist" aria-label="Language">
+    <button type="button" class="active" data-lang="en">English</button>
+    <button type="button" data-lang="zh-Hans">简体中文</button>
+    <button type="button" data-lang="zh-Hant">繁體中文</button>
+    <button type="button" data-lang="ja">日本語</button>
+  </div>
+  <div class="body">
+
+    <!-- English (default) -->
+    <div class="lang active" data-lang="en">
+      <h1 style="font-size:22px;border:0;padding:0;margin:0 0 14px">Support</h1>
+      <div class="contact">
+        <strong>Contact the developer</strong><br>
+        Email: <a href="mailto:itime@live.cn">itime@live.cn</a><br>
+        Or use the support link on the App Store listing. We usually reply within 2 business days.
+      </div>
+      <h2>How to Play</h2>
+      <p>Tap the LEFT or RIGHT water nozzle at the bottom: every tap sends a puff of bubbles upward to lift the rings. Tap 3 times quickly (within about half a second) for a big bubble blast — holding the button does nothing. A ring that lands over a post slides down and locks; land the required number of rings to clear the level. There is no timer or step limit.</p>
+      <h2>Frequently Asked Questions</h2>
+      <div class="qa"><div class="q">Does the game need an internet connection?</div><div class="a">No. Water Ring is fully offline. No account, no network access — play anywhere.</div></div>
+      <div class="qa"><div class="q">How do I restore a purchase?</div><div class="a">Open the Skins screen and tap Restore, or ask the App Store to restore purchases. Restorations are handled by StoreKit using the Apple ID you purchased with.</div></div>
+      <div class="qa"><div class="q">Why don't bubbles appear on my device?</div><div class="a">Try restarting the app and turning off Reduce Motion in Settings. If the problem continues, contact us with your device model and iOS version.</div></div>
+      <div class="qa"><div class="q">How do I change the language?</div><div class="a">Settings → Language. English, Simplified Chinese, Traditional Chinese, and Japanese are supported.</div></div>
+      <div class="qa"><div class="q">How do I report a bug or suggest a feature?</div><div class="a">Email us at the address above, or use the App Store support link. Please include your device model, iOS version, and a description of the issue.</div></div>
+      <h2>Privacy</h2>
+      <p>Water Ring collects no data. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+      <div class="foot">App version 1.0 · Bundle ID <code>org.uzzz.waterring</code> · Last updated: 2026-12-12</div>
+    </div>
+
+    <!-- Simplified Chinese -->
+    <div class="lang" data-lang="zh-Hans">
+      <h1 style="font-size:22px;border:0;padding:0;margin:0 0 14px">技术支持</h1>
+      <div class="contact">
+        <strong>联系开发者</strong><br>
+        邮箱：<a href="mailto:itime@live.cn">itime@live.cn</a><br>
+        也可通过 App Store 页面上的支持链接联系我们。我们通常在 2 个工作日内回复。
+      </div>
+      <h2>玩法说明</h2>
+      <p>按下底部左侧或右侧的水压键，每次都会从底角喷出一团气泡，把彩圈托起。0.5 秒内快速连按 3 次即为强喷气泡——按住不会更强。彩圈落到柱子上方会滑下去套住，套中指定数量的圈即可过关。没有倒计时，也没有步数限制。</p>
+      <h2>常见问题</h2>
+      <div class="qa"><div class="q">游戏需要联网吗？</div><div class="a">不需要。水圈机经典版完全离线运行，无需账号、无需网络，随时随地都能玩。</div></div>
+      <div class="qa"><div class="q">如何恢复已购买的项目？</div><div class="a">打开「皮肤」页面点击「恢复」，或在 App Store 中恢复购买。恢复由 StoreKit 通过你购买时使用的 Apple ID 完成。</div></div>
+      <div class="qa"><div class="q">为什么我的设备上看不到气泡？</div><div class="a">请尝试重启应用，并在设置中关闭「减弱动画」。如果问题仍然存在，请联系我们并提供设备型号与 iOS 版本。</div></div>
+      <div class="qa"><div class="q">如何切换语言？</div><div class="a">设置 → 语言。支持英语、简体中文、繁體中文与日本語。</div></div>
+      <div class="qa"><div class="q">如何反馈问题或提建议？</div><div class="a">发邮件到上面的邮箱，或通过 App Store 的支持链接联系。请附上设备型号、iOS 版本和问题描述。</div></div>
+      <h2>隐私</h2>
+      <p>水圈机经典版不收集任何数据，详情见<a href="privacy.html">隐私政策</a>。</p>
+      <div class="foot">应用版本 1.0 · Bundle ID <code>org.uzzz.waterring</code> · 更新日期：2026-12-12</div>
+    </div>
+
+    <!-- Traditional Chinese -->
+    <div class="lang" data-lang="zh-Hant">
+      <h1 style="font-size:22px;border:0;padding:0;margin:0 0 14px">技術支援</h1>
+      <div class="contact">
+        <strong>聯絡開發者</strong><br>
+        電子郵件：<a href="mailto:itime@live.cn">itime@live.cn</a><br>
+        也可透過 App Store 頁面上的支援連結聯絡我們。我們通常在 2 個工作日內回覆。
+      </div>
+      <h2>玩法說明</h2>
+      <p>按下底部左側或右側的水壓鍵，每次都會從底角噴出一團氣泡，把彩圈托起。0.5 秒內快速連按 3 次即為強噴氣泡——按住不會更強。彩圈落到柱子上方會滑下去套住，套中指定數量的圈即可過關。沒有倒數計時，也沒有步數限制。</p>
+      <h2>常見問題</h2>
+      <div class="qa"><div class="q">遊戲需要連網嗎？</div><div class="a">不需要。水圈機經典版完全離線執行，無需帳號、無需網路，隨時隨地都能玩。</div></div>
+      <div class="qa"><div class="q">如何回復已購買的項目？</div><div class="a">開啟「面板」頁面點擊「回復」，或在 App Store 中回復購買。回復由 StoreKit 透過你購買時使用的 Apple ID 完成。</div></div>
+      <div class="qa"><div class="q">為什麼我的裝置上看不到氣泡？</div><div class="a">請嘗試重新啟動應用程式，並在設定中關閉「減少動態效果」。如果問題仍然存在，請聯絡我們並提供裝置型號與 iOS 版本。</div></div>
+      <div class="qa"><div class="q">如何切換語言？</div><div class="a">設定 → 語言。支援英語、簡體中文、繁體中文與日本語。</div></div>
+      <div class="qa"><div class="q">如何回報問題或提出建議？</div><div class="a">發郵件到上面的信箱，或透過 App Store 的支援連結聯絡。請附上裝置型號、iOS 版本與問題描述。</div></div>
+      <h2>隱私權</h2>
+      <p>水圈機經典版不蒐集任何資料，詳情見<a href="privacy.html">隱私權政策</a>。</p>
+      <div class="foot">應用程式版本 1.0 · Bundle ID <code>org.uzzz.waterring</code> · 更新日期：2026-12-12</div>
+    </div>
+
+    <!-- Japanese -->
+    <div class="lang" data-lang="ja">
+      <h1 style="font-size:22px;border:0;padding:0;margin:0 0 14px">サポート</h1>
+      <div class="contact">
+        <strong>開発者へのお問い合わせ</strong><br>
+        メール：<a href="mailto:itime@live.cn">itime@live.cn</a><br>
+        App Storeページのサポートリンクからもご連絡ください。通常2営業日以内に返信します。
+      </div>
+      <h2>遊び方</h2>
+      <p>画面下部の左または右の水噴出口をタップすると、底の角から気泡が上がってリングを持ち上げます。約0.5秒以内に3回素早くタップすると大きな気泡の噴出です（押しっぱなしは効果がありません）。リングが柱の上に着地すると滑り落ちて装着し、指定数のリングを装着すればステージクリア。時間制限もステップ制限もありません。</p>
+      <h2>よくある質問</h2>
+      <div class="qa"><div class="q">インターネット接続は必要ですか？</div><div class="a">いいえ。本ゲームは完全オフラインで動作し、アカウントもネットワーク接続も不要です。</div></div>
+      <div class="qa"><div class="q">購入を復元するには？</div><div class="a">「スキン」画面で復元をタップするか、App Storeで購入を復元してください。復元は購入時に使用したApple IDでStoreKitが処理します。</div></div>
+      <div class="qa"><div class="q">気泡が表示されないのはなぜですか？</div><div class="a">アプリを再起動し、設定の「モーションを減らす」をオフにしてください。解決しない場合は、端末モデルとiOSバージョンを添えてご連絡ください。</div></div>
+      <div class="qa"><div class="q">言語を変更するには？</div><div class="a">設定 → 言語。英語、簡体字中国語、繁体字中国語、日本語に対応しています。</div></div>
+      <div class="qa"><div class="q">不具合や要望を報告するには？</div><div class="a">上記メールアドレス、またはApp Storeのサポートリンクからご連絡ください。端末モデル、iOSバージョン、問題の説明を添えてください。</div></div>
+      <h2>プライバシー</h2>
+      <p>本アプリはデータを収集しません。詳細は<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <div class="foot">アプリバージョン 1.0 · Bundle ID <code>org.uzzz.waterring</code> · 最終更新日：2026-12-12</div>
+    </div>
+
+  </div>
+</div>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.bar button');
+  var panels = document.querySelectorAll('.lang');
+  function setLang(lang){
+    buttons.forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.dataset.lang === lang); });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('waterring_legal_lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+  setLang('en');
+})();
+</script>
+</body>
+</html>
