@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  隐私政策页（静态，自包含）
+  联系邮箱已设为 itime@live.cn（如需更改请替换页面中的邮箱）；页脚链接的域名为你的实际托管地址。
+  本页内容依据 Brick Game App 的实际隐私实践编写：不收集任何数据，仅使用设备本地 UserDefaults。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Brick Game</title>
+<style>
+  :root{
+    --yellow:#F5CE1A; --yellow-deep:#E2B800; --ink:#1A1C17; --ink-soft:#33372E;
+    --lcd:#B6BFA9; --lcd-deep:#9DA88A; --paper:#FBFAF4; --line:#D8D4C4;
+    --muted:#6E7266; --accent:#14507A; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:#EEE9D6;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+
+  /* 顶部掌机风格品牌栏 */
+  header{background:linear-gradient(180deg,var(--yellow) 0%,var(--yellow-deep) 100%);
+    border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:10}
+  .bar{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .mini-lcd{width:46px;height:46px;background:var(--lcd);border:3px solid var(--ink);
+    border-radius:8px;position:relative;flex:0 0 auto;box-shadow:inset 0 0 0 3px var(--lcd-deep)}
+  .mini-lcd::before{content:"";position:absolute;left:9px;top:9px;width:8px;height:8px;
+    background:var(--ink);box-shadow:14px 0 0 var(--ink),0 14px 0 var(--ink),14px 14px 0 var(--ink)}
+  .brand{font-weight:800;letter-spacing:.5px;font-size:1.25rem;color:var(--ink)}
+  .brand small{display:block;font-weight:600;font-size:.68rem;letter-spacing:2px;color:#5C4E00}
+  .bar .spacer{flex:1}
+  .lang-btn{background:var(--ink);color:var(--yellow);border:none;border-radius:9px;
+    padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer;letter-spacing:.5px}
+  .lang-btn:active{transform:translateY(1px)}
+
+  /* 主体 */
+  main{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+  .hero{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+  .hero .badge{background:var(--ink);color:var(--lcd);border-radius:12px;padding:14px 18px;
+    font-size:.72rem;letter-spacing:1px;line-height:1.6;flex:0 0 auto;box-shadow:4px 4px 0 rgba(0,0,0,.18)}
+  h1{font-size:2rem;line-height:1.25;margin-bottom:6px}
+  .updated{color:var(--muted);font-size:.85rem}
+  .lead{margin-top:10px;font-size:1.02rem;color:var(--ink-soft)}
+
+  .card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);
+    box-shadow:6px 6px 0 rgba(26,28,23,.14);padding:26px 28px;margin-bottom:22px}
+  .card h2{font-size:1.2rem;margin-bottom:12px;padding-left:12px;border-left:6px solid var(--yellow-deep)}
+  .card p{margin-bottom:12px;color:var(--ink-soft)}
+  .card ul,.card ol{margin:0 0 12px 22px;color:var(--ink-soft)}
+  .card li{margin-bottom:7px}
+  .yes{display:inline-block;background:var(--lcd);border:2px solid var(--ink);border-radius:8px;
+    padding:2px 9px;font-weight:700;font-size:.8rem;color:var(--ink)}
+  .no{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:8px;
+    padding:2px 9px;font-weight:700;font-size:.8rem;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.92rem}
+  th,td{border:1.5px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--lcd);color:var(--ink);font-weight:700}
+  a{color:var(--accent)}
+  .callout{background:var(--lcd);border:2px dashed var(--ink);border-radius:12px;padding:16px 18px;margin:6px 0 18px}
+  .callout strong{color:var(--ink)}
+
+  footer{background:var(--ink);color:var(--lcd);padding:26px 20px;text-align:center}
+  footer .inner{max-width:960px;margin:0 auto;font-size:.85rem;line-height:1.9}
+  footer a{color:var(--yellow);text-decoration:underline}
+
+  /* 语言切换：默认中文，body.lang-en 时显示英文 */
+  .en{display:none}
+  body.lang-en .zh{display:none}
+  body.lang-en .en{display:block}
+  body.lang-en .en.inline{display:inline}
+
+  @media(max-width:600px){
+    h1{font-size:1.55rem}
+    .hero{flex-direction:column}
+    .card{padding:20px 18px}
+    .bar{padding:12px 14px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mini-lcd" aria-hidden="true"></div>
+    <div class="brand">Brick Game<small class="mono">34 RETRO GAMES</small></div>
+    <div class="spacer"></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN / 中</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="badge mono">PRIVACY<br>FIRST<br>· 2026 ·</div>
+    <div>
+      <h1>
+        <span class="zh">隐私政策</span>
+        <span class="en">Privacy Policy</span>
+      </h1>
+      <div class="updated">
+        <span class="zh">生效日期：2026 年 12 月 18 日 · 最后更新：2026 年 12 月 18 日</span>
+        <span class="en">Effective: December 18, 2026 · Last updated: December 18, 2026</span>
+      </div>
+      <p class="lead">
+        <span class="zh">Brick Game 是一款纯本地运行的复古掌机游戏合集。我们郑重承诺：本应用不收集、不上传、不共享你的任何个人数据。</span>
+        <span class="en">Brick Game is a fully offline retro handheld game collection. We promise: this app does not collect, upload, or share any of your personal data.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong class="zh">一句话总结：</strong>
+    <strong class="en">In short:</strong>
+    <span class="zh">没有账号、没有网络、没有广告、没有跟踪。你的游戏进度与设置只保存在你自己的设备上。</span>
+    <span class="en">No account, no network, no ads, no tracking. Your progress and settings stay only on your device.</span>
+  </div>
+
+  <!-- 1 数据收集 -->
+  <div class="card">
+    <h2><span class="zh">1. 我们收集哪些信息</span><span class="en">1. Information We Collect</span></h2>
+    <p class="zh">我们<strong>不收集任何个人信息</strong>。应用不要求你注册或登录，不需要提供姓名、邮箱、电话号码或任何身份信息。</p>
+    <p class="en">We <strong>do not collect any personal information</strong>. The app requires no registration or sign-in, and asks for no name, email, phone number, or any identity details.</p>
+    <table>
+      <tr>
+        <th><span class="zh">数据类型</span><span class="en">Data type</span></th>
+        <th><span class="zh">是否收集</span><span class="en">Collected?</span></th>
+      </tr>
+      <tr><td><span class="zh">姓名、邮箱、电话等身份信息</span><span class="en">Name, email, phone, identity</span></td><td><span class="no">否 / No</span></td></tr>
+      <tr><td><span class="zh">位置信息</span><span class="en">Location</span></td><td><span class="no">否 / No</span></td></tr>
+      <tr><td><span class="zh">通讯录、照片、相机、麦克风</span><span class="en">Contacts, photos, camera, microphone</span></td><td><span class="no">否 / No</span></td></tr>
+      <tr><td><span class="zh">设备标识符、广告 ID（IDFA）</span><span class="en">Device IDs, advertising ID (IDFA)</span></td><td><span class="no">否 / No</span></td></tr>
+      <tr><td><span class="zh">使用行为、崩溃或分析数据</span><span class="en">Usage, crash, or analytics data</span></td><td><span class="no">否 / No</span></td></tr>
+    </table>
+  </div>
+
+  <!-- 2 本地存储 -->
+  <div class="card">
+    <h2><span class="zh">2. 设备上保存的数据</span><span class="en">2. Data Stored on Your Device</span></h2>
+    <p class="zh">为了让游戏更顺手，我们只在你的设备本地（iOS 的 UserDefaults）保存少量设置与成绩。这些数据<strong>永远不会离开你的设备</strong>，也不会上传给我们或任何第三方：</p>
+    <p class="en">To make playing more convenient, we store a small amount of settings and scores locally on your device (iOS UserDefaults). This data <strong>never leaves your device</strong> and is never uploaded to us or any third party:</p>
+    <ul>
+      <li><span class="zh">震动反馈与声音的开关状态</span><span class="en">Vibration and sound toggle states</span></li>
+      <li><span class="zh">你选择的起始难度等级（1–9）</span><span class="en">Your chosen start level (1–9)</span></li>
+      <li><span class="zh">各款游戏的最高分记录</span><span class="en">High scores for each game</span></li>
+    </ul>
+    <p class="zh">你可以随时卸载应用来彻底删除这些数据；卸载后本地记录将一并移除，且无法恢复。</p>
+    <p class="en">You can delete all this data at any time by uninstalling the app. After uninstall, local records are removed and cannot be recovered.</p>
+  </div>
+
+  <!-- 3 网络与第三方 -->
+  <div class="card">
+    <h2><span class="zh">3. 网络访问与第三方服务</span><span class="en">3. Network Access &amp; Third Parties</span></h2>
+    <p class="zh">Brick Game 完全离线运行，无需联网即可游玩全部 34 款游戏。应用内：</p>
+    <p class="en">Brick Game runs fully offline; all 34 games work without an internet connection. Inside the app:</p>
+    <ul>
+      <li><span class="zh">不含任何广告或广告 SDK</span><span class="en">No ads or advertising SDKs</span></li>
+      <li><span class="zh">不含任何第三方统计、分析或崩溃上报工具</span><span class="en">No third-party analytics, tracking, or crash-reporting tools</span></li>
+      <li><span class="zh">不包含社交分享、账号登录或内购</span><span class="en">No social sharing, account sign-in, or in-app purchases</span></li>
+      <li><span class="zh">不申请定位、相机、麦克风、通讯录等权限</span><span class="en">No requests for location, camera, microphone, or contacts permissions</span></li>
+    </ul>
+  </div>
+
+  <!-- 4 儿童隐私 -->
+  <div class="card">
+    <h2><span class="zh">4. 儿童隐私</span><span class="en">4. Children's Privacy</span></h2>
+    <p class="zh">本应用适合所有年龄的用户，不包含任何针对儿童的付费或数据收集机制。我们不会有意收集任何儿童（包括 13 岁以下儿童）的个人信息。</p>
+    <p class="en">This app is suitable for all ages and contains no paid or data-collection mechanisms aimed at children. We do not knowingly collect personal information from anyone, including children under 13.</p>
+  </div>
+
+  <!-- 5 数据安全 -->
+  <div class="card">
+    <h2><span class="zh">5. 数据安全</span><span class="en">5. Data Security</span></h2>
+    <p class="zh">由于我们不收集或传输任何数据，也不联网，因此不存在数据在传输或服务器上被泄露的风险。你本地保存的数据受 iOS 系统沙盒机制保护。</p>
+    <p class="en">Because we collect or transmit no data and require no network, there is no risk of data exposure in transit or on a server. Data stored locally is protected by the iOS sandbox.</p>
+  </div>
+
+  <!-- 6 政策更新 -->
+  <div class="card">
+    <h2><span class="zh">6. 本政策的更新</span><span class="en">6. Changes to This Policy</span></h2>
+    <p class="zh">若未来应用功能发生变化导致隐私实践改变，我们会在此页面更新本政策并修改顶部的生效日期。由于我们坚持不收集数据的原则，实质性变更的可能性很低。</p>
+    <p class="en">If future feature changes alter our privacy practices, we will update this page and revise the effective date above. As our no-collection principle stands, material changes are unlikely.</p>
+  </div>
+
+  <!-- 7 联系 -->
+  <div class="card">
+    <h2><span class="zh">7. 联系我们</span><span class="en">7. Contact Us</span></h2>
+    <p class="zh">如果你对本隐私政策有任何疑问或意见，欢迎通过以下邮箱联系我们：</p>
+    <p class="en">If you have any questions or feedback about this privacy policy, please contact us at:</p>
+    <p class="mono" style="background:var(--lcd);border-radius:8px;padding:10px 12px;display:inline-block"><a href="mailto:itime@live.cn" style="color:inherit;text-decoration:none">itime@live.cn</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="mono">BRICK GAME · 34 RETRO GAMES · v1.0</div>
+    <div>
+      <span class="zh">© 2026 Brick Game. 保留所有权利。</span>
+      <span class="en">© 2026 Brick Game. All rights reserved.</span>
+    </div>
+    <div>
+      <a href="support.html"><span class="zh">技术支持</span><span class="en">Support</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleLang(){
+    document.body.classList.toggle('lang-en');
+    var en = document.body.classList.contains('lang-en');
+    document.getElementById('langBtn').textContent = en ? '中 / EN' : 'EN / 中';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+  }
+</script>
+</body>
+</html>
