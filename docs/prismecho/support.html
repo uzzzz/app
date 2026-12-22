@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Prism Echo</title>
+<meta name="description" content="Support and FAQ for Prism Echo (光棱回响) — a 3D light refraction puzzle game for iPhone and iPad.">
+<style>
+  :root{
+    --bg:#05080f; --bg2:#0a1220;
+    --panel:rgba(255,255,255,.045);
+    --line:rgba(120,190,210,.16);
+    --text:#e2ecf8; --dim:#8ea3bd; --faint:#5d7189;
+    --cyan:#4ff2e8; --violet:#8b7bff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(79,242,232,.10), transparent 60%),
+      radial-gradient(900px 600px at 85% 110%, rgba(139,123,255,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:56px 22px 96px}
+
+  header.top{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .mark{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+    background:linear-gradient(150deg, rgba(79,242,232,.22), rgba(139,123,255,.18));
+    border:1px solid rgba(79,242,232,.35);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 28px rgba(79,242,232,.18) inset, 0 8px 24px rgba(0,0,0,.4);
+  }
+  .brand{flex:1;min-width:0}
+  .brand b{display:block;font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:12px;color:var(--faint);letter-spacing:2px;text-transform:uppercase}
+
+  .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{
+    color:var(--dim);text-decoration:none;font-size:13px;
+    padding:7px 13px;border-radius:999px;border:1px solid transparent;transition:.2s;
+  }
+  .nav a:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
+  .nav a.on{color:#04121a;background:var(--cyan);border-color:var(--cyan);font-weight:600}
+
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang button{
+    appearance:none;border:0;background:transparent;color:var(--dim);
+    font:inherit;font-size:12px;padding:7px 11px;cursor:pointer;transition:.2s;
+  }
+  .lang button.on{background:rgba(79,242,232,.16);color:var(--cyan)}
+
+  h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.4px;
+     background:linear-gradient(180deg,#fff,#9fe9f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 26px}
+
+  /* ---- 快捷入口 ---- */
+  .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 30px}
+  .qi{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px;transition:.2s;
+  }
+  .qi:hover{border-color:rgba(79,242,232,.4);background:rgba(79,242,232,.06)}
+  .qi b{display:block;font-size:14.5px;margin-bottom:4px}
+  .qi span{font-size:13px;color:var(--dim);line-height:1.6}
+
+  h2.group{
+    font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);
+    margin:34px 0 12px;font-weight:600;
+  }
+
+  /* ---- FAQ ---- */
+  details{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:0 18px;margin:10px 0;transition:.2s;
+  }
+  details[open]{border-color:rgba(79,242,232,.32);background:rgba(79,242,232,.045)}
+  summary{
+    cursor:pointer;padding:15px 30px 15px 0;font-size:15px;font-weight:500;
+    list-style:none;position:relative;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:2px;top:13px;font-size:18px;color:var(--cyan);
+    transition:.25s;line-height:1;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details .body{padding:0 0 16px;color:#cfdcea;font-size:14.6px}
+  details .body p{margin:0 0 8px}
+  details .body p:last-child{margin:0}
+  details .body ul{margin:8px 0 0;padding-left:20px}
+  details .body li{margin:4px 0}
+
+  code{
+    background:rgba(79,242,232,.10);border:1px solid rgba(79,242,232,.20);
+    color:#bff7f2;padding:2px 7px;border-radius:6px;font-size:.9em;
+  }
+
+  .contact{
+    background:linear-gradient(160deg, rgba(79,242,232,.09), rgba(139,123,255,.07));
+    border:1px solid rgba(79,242,232,.28);border-radius:var(--radius);
+    padding:24px;margin:34px 0 0;
+  }
+  .contact h3{margin:0 0 8px;font-size:17px}
+  .contact p{margin:0 0 10px;color:#cfdcea;font-size:14.6px}
+  .mail{
+    display:inline-block;margin-top:6px;color:#04121a;background:var(--cyan);
+    text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:11px 20px;border-radius:999px;box-shadow:0 8px 26px rgba(79,242,232,.28);
+  }
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;font-size:14px;margin-top:18px}
+  .kv dt{color:var(--faint)}
+  .kv dd{margin:0;color:#cfdcea}
+
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(142,163,189,.4)}
+  footer a:hover{color:var(--cyan)}
+
+  body[data-lang="en"] .zh{display:none}
+  body[data-lang="zh"] .en{display:none}
+
+  @media (max-width:560px){
+    .wrap{padding:36px 18px 72px}
+    h1{font-size:27px}
+    .quick{grid-template-columns:1fr}
+    header.top{flex-wrap:wrap;gap:10px}
+    .kv{grid-template-columns:1fr}
+    .kv dt{margin-top:8px}
+  }
+</style>
+</head>
+<body data-lang="en">
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3 4 19h16L12 3z" stroke="#4ff2e8" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M12 3v16" stroke="#8b7bff" stroke-width="1.1" opacity=".85"/>
+        <circle cx="12" cy="13" r="1.6" fill="#eafcff"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <b>Prism Echo <span class="zh" style="font-weight:400">光棱回响</span></b>
+      <span>Support Center</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" class="on">EN</button>
+      <button type="button" data-set-lang="zh">中文</button>
+    </div>
+  </header>
+
+  <main>
+    <h1><span class="en">Support</span><span class="zh">技术支持</span></h1>
+    <p class="sub"><span class="en">Prism Echo 1.0 · iPhone and iPad · iOS 17 or later</span><span class="zh">光棱回响 1.0 · iPhone / iPad · 需 iOS 17 或更高版本</span></p>
+
+    <div class="quick">
+      <div class="qi">
+        <b><span class="en">Stuck on a level</span><span class="zh">关卡卡住了</span></b>
+        <span class="en">Tap the lightbulb in the bottom bar to reveal one reference light path. Using a hint never costs you stars.</span>
+        <span class="zh">点底栏的灯泡按钮可以查看一条参考光路，使用提示不扣星级。</span>
+      </div>
+      <div class="qi">
+        <b><span class="en">Reset your progress</span><span class="zh">重置游戏进度</span></b>
+        <span class="en">Open Settings from the main menu, then choose Clear Progress. This cannot be undone.</span>
+        <span class="zh">在主页打开「设置」，选择「清除进度」。此操作不可撤销。</span>
+      </div>
+      <div class="qi">
+        <b><span class="en">Change language</span><span class="zh">切换语言</span></b>
+        <span class="en">Settings → Language. Simplified Chinese, Traditional Chinese, English and Japanese are included.</span>
+        <span class="zh">设置 → 语言。内置简体中文、繁體中文、English 与日本語。</span>
+      </div>
+      <div class="qi">
+        <b><span class="en">Play without a network</span><span class="zh">离线游玩</span></b>
+        <span class="en">All 15 levels are included in the app. No connection is needed at any point.</span>
+        <span class="zh">15 个关卡全部内置在应用里，任何环节都不需要联网。</span>
+      </div>
+    </div>
+
+    <h2 class="group"><span class="en">Frequently asked questions</span><span class="zh">常见问题</span></h2>
+
+    <details open>
+      <summary><span class="en">How do I play?</span><span class="zh">这个游戏怎么玩？</span></summary>
+      <div class="body">
+        <p class="en">Each level has an emitter and one or more receivers. Drag a mirror, prism or crystal from the tray onto a grid point, then rotate it until the beam reaches every receiver.</p>
+        <p class="en">Mirrors turn a beam 90°. A prism splits white light into red, green and blue. A crystal splits one beam into two. Beams mix additively: red + green = yellow, red + blue = magenta, green + blue = cyan, and all three make white.</p>
+        <p class="en">A receiver opens only when the incoming color exactly matches its target color — and, on the levels that ask for it, when enough beams arrive at once.</p>
+        <p class="zh">每关有一台发射器和一到多个接收器。从道具栏把镜面、棱镜或水晶拖到格点上，再旋转它，直到光束抵达所有接收器。</p>
+        <p class="zh">镜面让光束转 90°；棱镜把白光分成红、绿、蓝；水晶把一束光拆成两束。光束按加色法混合：红+绿=黄，红+蓝=品红，绿+蓝=青，三色合一为白。</p>
+        <p class="zh">只有当入射颜色与接收器目标色完全一致——并且在该关要求的束数同时到达时——接收器才会点亮。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">How is the star rating calculated?</span><span class="zh">星级是怎么算的？</span></summary>
+      <div class="body">
+        <p class="en">Three stars if you finish within the level's optimal number of moves, two stars within one move more, one star otherwise. Hints are free and do not affect stars. Every level's optimal move count was verified by an exhaustive solver, so three stars is always achievable.</p>
+        <p class="zh">在关卡最优步数内完成为三星，多用一步为两星，其余为一星。提示不消耗、也不影响星级。每关的最优步数都经过穷举求解验证，因此三星一定可达。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">No sound? Or the game interrupts my music?</span><span class="zh">没有声音？或者会打断我放的音乐？</span></summary>
+      <div class="body">
+        <p class="en">Check three things: the ringer switch on the side of your iPhone, the volume slider, and <code>Settings → Sound</code> inside the game.</p>
+        <p class="en">The app uses an ambient audio session, so it is designed to mix with whatever you are already listening to rather than pause it. If music stops when the game opens, please send us your device model and iOS version.</p>
+        <p class="zh">请依次检查三处：iPhone 侧面的静音开关、音量，以及游戏内 <code>设置 → 音效</code> 开关。</p>
+        <p class="zh">应用使用 ambient 音频会话，设计上会与你正在播放的音乐共存、不会打断它。如果打开游戏后音乐确实中断了，请把机型和 iOS 版本发给我们。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">The haptics switch seems to do nothing</span><span class="zh">触感开关好像没有效果</span></summary>
+      <div class="body">
+        <p class="en">You are right — haptic feedback is not implemented in version 1.0 yet; the switch is a placeholder for a future update. Sound and visual feedback are fully working.</p>
+        <p class="zh">你说得对——1.0 版本还没有接入触感反馈，开关只是为后续版本预留。音效与视觉反馈均正常工作。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">I lost my progress / changed device</span><span class="zh">我的进度丢了 / 换了设备</span></summary>
+      <div class="body">
+        <p class="en">Progress is stored only on the device, with no account and no cloud sync, so it does not follow you to a new device and cannot be recovered after the app is deleted. Reinstalling the app starts from level 1.</p>
+        <p class="zh">进度只保存在本机，没有账号、也不做云端同步，因此换设备不会带走进度，卸载应用后也无法恢复。重新安装会从第 1 关开始。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">How many levels are there? Will there be more?</span><span class="zh">一共有多少关？以后会加吗？</span></summary>
+      <div class="body">
+        <p class="en">Version 1.0 includes 15 handcrafted levels. More levels are planned for a future update; the existing 15 will stay free.</p>
+        <p class="zh">1.0 版本包含 15 个手工设计的关卡。后续更新计划增加新关卡，现有的 15 关会一直免费。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">Which devices are supported?</span><span class="zh">支持哪些设备？</span></summary>
+      <div class="body">
+        <p class="en">iPhone and iPad running iOS 17 or later. The game is portrait-only and fully 3D, so an iPhone 11 or newer gives the smoothest experience.</p>
+        <p class="zh">运行 iOS 17 或更高版本的 iPhone 与 iPad。游戏为竖屏、全 3D 渲染，iPhone 11 及更新机型体验最流畅。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="en">Something crashed or looks broken</span><span class="zh">闪退或者画面异常</span></summary>
+      <div class="body">
+        <p class="en">Please email us with: device model, iOS version, the level number, and what you did right before the problem. A screenshot helps a lot. We usually reply within two business days.</p>
+        <p class="zh">请邮件告诉我们：机型、iOS 版本、关卡编号，以及出问题前的操作步骤。附上一张截图会很有帮助，我们通常在两个工作日内回复。</p>
+      </div>
+    </details>
+
+    <section class="contact">
+      <h3><span class="en">Still need help?</span><span class="zh">还需要帮助？</span></h3>
+      <p class="en">Write to us and we will get back to you. Please include your device model and iOS version.</p>
+      <p class="zh">直接给我们发邮件，并附上机型和 iOS 版本，我们会尽快回复。</p>
+      <span class="mail">itime@live.cn</span>
+      <dl class="kv">
+        <dt><span class="en">App version</span><span class="zh">应用版本</span></dt>
+        <dd>1.0 (1)</dd>
+        <dt><span class="en">Bundle ID</span><span class="zh">Bundle ID</span></dt>
+        <dd><code>org.uzzz.prismecho</code></dd>
+        <dt><span class="en">Requirements</span><span class="zh">系统要求</span></dt>
+        <dd><span class="en">iOS 17.0 or later</span><span class="zh">iOS 17.0 或更高</span></dd>
+        <dt><span class="en">Languages</span><span class="zh">语言</span></dt>
+        <dd><span class="en">English, 简体中文, 繁體中文, 日本語</span><span class="zh">English、简体中文、繁體中文、日本語</span></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Prism Echo</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = 'pe.doc.lang';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'zh' || saved === 'en') setLang(saved);
+
+  function setLang(lang) {
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-set-lang') === lang);
+    });
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      setLang(lang);
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
